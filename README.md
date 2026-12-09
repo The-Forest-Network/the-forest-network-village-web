@@ -7,6 +7,7 @@ The Forest Network skin for [Element Web](https://github.com/element-hq/element-
 - `forest/`: `forest.css` (Compound token overrides and start-screen styling, mirroring the iOS app), `welcome.html`, logo and icons.
 - `nginx/`: injected into the image's own nginx template at build time (stylesheet, title, icons). The build fails if upstream changes the anchors we patch.
 - `scripts/smoke-test.sh`: runs the built image and checks the skin is wired in.
+- `scripts/screenshot-check.mjs`: headless Chrome loads the welcome page (light/dark, desktop/phone), saves screenshots and asserts the skin rendered. CI uploads the images as an artifact so you can eyeball them on a Dependabot PR.
 
 ## Releasing
 1. Dependabot opens a PR when a new `vectorim/element-web` tag appears. CI builds the image and runs the smoke test.

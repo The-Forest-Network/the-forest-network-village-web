@@ -20,6 +20,9 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: docker/setup-buildx-action@v3
 
       - name: Build (local, for smoke test)
@@ -31,6 +34,20 @@ jobs:
 
       - name: Smoke test
         run: scripts/smoke-test.sh village-web:test
+
+      - name: Screenshot check (welcome page, light/dark, desktop/phone)
+        run: |
+          docker run -d --name village-web-shot -p 18081:80 village-web:test
+          sleep 5
+          CHROME_BIN="$(command -v google-chrome)" node scripts/screenshot-check.mjs http://127.0.0.1:18081 screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: welcome-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
 
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'
