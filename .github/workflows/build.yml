@@ -59,7 +59,7 @@ jobs:
 
       - name: Extract metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           # Tags are used verbatim (e.g. v1.12.36-forest.1). No "latest": deployments pin a version.
