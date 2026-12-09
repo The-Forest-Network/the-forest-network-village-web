@@ -1,0 +1,167 @@
+/*
+ * The Forest Network skin for Element Web.
+ * Mirrors the iOS app: CompoundHook.swift (colours) and
+ * AuthenticationStartScreen / AuthenticationStartScreenBackgroundImage /
+ * AuthenticationStartLogo (start screen).
+ *
+ * This sheet is UNLAYERED, so it beats Element's @layer compound-tokens and
+ * @layer app-web rules regardless of selector specificity.
+ */
+
+/* ---- Brand colours: same tokens and values the iOS CompoundHook overrides ---- */
+:root,
+[class*="cpd-theme-"] {
+    --cpd-color-bg-accent-rest: #6e765d;
+    --cpd-color-bg-accent-hovered: #606751;
+    --cpd-color-bg-accent-pressed: #535946;
+    --cpd-color-bg-accent-selected: rgba(110, 118, 93, 0.11);
+    --cpd-color-border-accent-primary: #6e765d;
+    --cpd-color-border-accent-subtle: #8b917d;
+    --cpd-color-icon-accent-primary: #6e765d;
+    --cpd-color-icon-accent-tertiary: #8b917d;
+    --cpd-color-text-action-accent: #6e765d;
+    --cpd-color-bg-badge-accent: #6e765d;
+    --cpd-color-text-badge-accent: #535946;
+    --cpd-color-bg-action-primary-rest: #535946;
+    --cpd-color-bg-action-primary-hovered: #484d3d;
+    --cpd-color-bg-action-primary-pressed: #3e4335;
+}
+
+/* ---- Start screen background (iOS MeshGradient, approximated) ---- */
+.mx_AuthPage {
+    /* Element sets this as an inline style from branding.welcome_background_url, hence !important.
+       top/bottom fade-to-white over a plum -> amber -> gold band at ~30% height */
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0) 30%,
+            rgba(255, 255, 255, 0) 36%,
+            rgba(255, 255, 255, 0.9) 68%,
+            #fff 100%
+        ),
+        linear-gradient(90deg, #762e44 0%, #8a6538 50%, #c4a030 100%) !important;
+}
+.cpd-theme-dark .mx_AuthPage {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(0, 0, 0, 0) 30%,
+            rgba(0, 0, 0, 0) 36%,
+            rgba(0, 0, 0, 0.9) 68%,
+            #000 100%
+        ),
+        linear-gradient(90deg, #532030 0%, #614722 50%, #897022 100%) !important;
+}
+.mx_AuthPage_modalBlur {
+    display: none;
+}
+
+/* iOS draws the start screen straight on the gradient: no panel, no glass ring */
+.mx_Welcome {
+    background: transparent;
+}
+.mx_AuthPage_modalContent > [class*="_glass_"]:has(> .mx_Welcome) {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    border: 0;
+    outline: 0;
+}
+.mx_AuthPage_modalContent > [class*="_glass_"]:has(> .mx_Welcome)::before,
+.mx_AuthPage_modalContent > [class*="_glass_"]:has(> .mx_Welcome)::after {
+    display: none;
+}
+
+/* Footer links: readable on the light gradient too (Element's default is white-on-dark-fade) */
+.mx_AuthFooter {
+    background: transparent;
+}
+.mx_AuthFooter a {
+    color: var(--cpd-color-text-secondary);
+}
+
+/* ---- Welcome page (embedded_pages.welcome_url -> /forest/welcome.html) ---- */
+.mx_WelcomePage_body {
+    text-align: center;
+    max-width: 380px;
+    margin: 0 auto;
+    color: var(--cpd-color-text-primary);
+}
+
+/* Logo card: iOS AuthenticationBrandLogoModifier (158pt design, rounded 44, translucent white, hairline border) */
+.mx_WelcomePage_body > p:first-child {
+    display: inline-block;
+    margin: var(--cpd-space-8x) 0 var(--cpd-space-4x);
+    padding: 24px;
+    border-radius: 44px;
+    background: rgba(255, 255, 255, 0.23);
+    border: 0.5px solid rgba(255, 255, 255, 1);
+    box-shadow:
+        0 8px 16px rgba(28, 28, 33, 0.23),
+        0 8px 16px rgba(28, 28, 33, 0.25);
+}
+.cpd-theme-dark .mx_WelcomePage_body > p:first-child {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 33px rgba(0, 0, 0, 0.5);
+}
+.mx_WelcomePage_body > p:first-child img {
+    display: block;
+    width: 110px;
+    height: 110px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+.mx_WelcomePage_body h1 {
+    font: var(--cpd-font-heading-lg-semibold);
+    margin: var(--cpd-space-4x) 0 var(--cpd-space-2x);
+}
+.mx_WelcomePage_body p {
+    font: var(--cpd-font-body-lg-regular);
+    margin: var(--cpd-space-2x) 0;
+}
+
+/* Buttons: iOS .compound(.primary) / .compound(.tertiary) */
+.mx_WelcomePage_body a[href="#/login"],
+.mx_WelcomePage_body a[href="#/register"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--cpd-space-4x);
+    padding: 0 var(--cpd-space-6x);
+    border-radius: 9999px;
+    font: var(--cpd-font-body-lg-semibold);
+    text-decoration: none;
+}
+.mx_WelcomePage_body a[href="#/login"] {
+    background: var(--cpd-color-bg-action-primary-rest);
+    color: #fff;
+}
+.mx_WelcomePage_body a[href="#/login"]:hover {
+    background: var(--cpd-color-bg-action-primary-hovered);
+}
+.mx_WelcomePage_body a[href="#/login"]:active {
+    background: var(--cpd-color-bg-action-primary-pressed);
+}
+.mx_WelcomePage_body a[href="#/register"] {
+    color: var(--cpd-color-text-action-accent);
+}
+.mx_WelcomePage_body a[href="#/register"]:hover {
+    background: var(--cpd-color-bg-accent-selected);
+}
+
+/* "Not in the Village yet? Find the trailhead" */
+.mx_WelcomePage_body p:last-child {
+    font: var(--cpd-font-body-sm-regular);
+    color: var(--cpd-color-text-secondary);
+    margin-top: var(--cpd-space-6x);
+}
+.mx_WelcomePage_body p:last-child a {
+    font-weight: 700;
+    color: var(--cpd-color-text-action-accent);
+}
