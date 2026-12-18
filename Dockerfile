@@ -1,6 +1,6 @@
 # Thin derived image: stock Element Web plus the Forest Network skin.
 # Bump the tag (Dependabot does this) and release a new v<element>-forest.<n>.
-FROM vectorim/element-web:v1.12.36
+FROM vectorim/element-web:v1.12.37
 
 COPY config.json /app/config.json
 COPY forest/ /usr/share/nginx/html/forest/
