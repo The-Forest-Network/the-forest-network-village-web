@@ -22,4 +22,9 @@ curl -fsI http://127.0.0.1:18080/forest/forest.css | grep -qi 'cache-control: no
 cfg=$(curl -fs http://127.0.0.1:18080/config.json)
 echo "$cfg" | grep -q '"disable_custom_urls": true'     || fail "homeserver not locked"
 echo "$cfg" | grep -q '"welcome_url": "/forest/welcome.html"' || fail "welcome page not configured"
+# Element merges our config over its own defaults, so anything not overridden points at Element's apps.
+for key in url_win64 url_win64arm url_linux android fdroid; do
+  echo "$cfg" | grep -q "\"$key\": null" || fail "$key not disabled, Element's download would be offered"
+done
+echo "$cfg" | grep -q '"mobile_guide_toast": false'     || fail "prompt for Element's mobile apps not disabled"
 echo "smoke test passed"

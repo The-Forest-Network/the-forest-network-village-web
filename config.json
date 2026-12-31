@@ -42,6 +42,21 @@
       }
     ]
   },
+  "desktop_builds": {
+    "available": true,
+    "logo": "/forest/icons/180.png",
+    "url": "https://apps.apple.com/app/the-forest-network/id6790410243",
+    "url_macos": "https://apps.apple.com/app/the-forest-network/id6790410243",
+    "url_win64": null,
+    "url_win64arm": null,
+    "url_linux": null
+  },
+  "mobile_builds": {
+    "ios": "https://apps.apple.com/app/the-forest-network/id6790410243",
+    "android": null,
+    "fdroid": null
+  },
+  "mobile_guide_toast": false,
   "embedded_pages": {
     "welcome_url": "/forest/welcome.html"
   },
